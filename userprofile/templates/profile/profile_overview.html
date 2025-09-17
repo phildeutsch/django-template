@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+    <style>
+        input.readonly {
+            opacity: .50;
+            filter: alpha(opacity=50); /* IE<9 */
+            cursor: default;
+        }
+    </style>
+
+    <!-- Page content-->
+    <div class="container {% if not show_join_round %}py-2 mt-lg-5 mb-lg-4 my-xl-5 {% endif %}">
+        <div class="row pt-sm-2 pt-lg-0">
+            <!-- Profile Sidebar -->
+            {% block sidebar %}
+                {% include "blocks/profile_sidebar.html" %}
+            {% endblock %}
+
+            <!-- Page content-->
+            <div class="col-lg-9 pt-4 pb-2 pb-sm-4">
+                <!-- Basic info-->
+                <section class="card border-0 mb-4 py-1 p-md-2 p-xl-3 p-xxl-4" id="overview">
+                    <div class="card-body p-2 p-sm-4">
+                        <!-- Card title, Icon and Edit button -->
+                        <div class="d-flex align-items-center mt-sm-n1 pb-4 mb-0 mb-lg-1 mb-xl-3">
+                            <i class="fa-regular fa-user me-2"></i>
+                            <h2 class="h4 mb-0">Basic Info</h2>
+                            <!-- <a class="btn btn-sm btn-success ms-auto" href="{% url 'edit_basic_info"><i
+                                    class="ai-edit ms-n1 me-2"></i>Edit</a> -->
+                        </div>
+
+                        <div class="d-md-flex align-items-center">
+                            <div class="d-sm-flex align-items-center">
+
+                                <!-- Display Profile name and country -->
+                                <div class="pt-3 pt-sm-0 ps-sm-3 overflow-hidden">
+                                    <h3 class="h5 mb-2">{{ profile.full_name }}</h3>
+                                    <div class="text-muted fw-medium d-flex flex-wrap flex-sm-nowrap align-items-center">
+                                        <div class="d-flex align-items-center me-3">
+                                            <i class="fa-regular fa-envelope me-2"></i>
+                                            {{ request.user.username }}
+                                            {% if request.user.userprofile.email_verified %}
+                                            <i class="fa-regular fa-circle-check ms-2"></i>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="text-muted fw-medium d-flex flex-wrap flex-sm-nowrap align-items-center">
+                                        <div class="d-flex align-items-center me-3">
+                                            {% if not request.user.userprofile.email_verified %}
+                                            <i class="fa-regular fa-paper-plane me-2"></i>
+                                                <a class="" href="{% url 'resend_email">
+                                                    Resend verification e-mail
+                                                    <i class="fa-solid fa-circle-exclamation text-danger ms-2"></i>
+                                                </a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </section>
+
+            <!-- Flags Form for sharing and contact -->
+            <form method="post">
+                {% csrf_token %}
+                <!-- Contact Options Settings-->
+                <section class="card border-0 py-1 p-md-2 p-xl-3 p-xxl-4 mb-4" id="notifications">
+                    <div class="card-body p-2 p-sm-4">
+                        <!-- Card title and Icon -->
+                        <div class="d-flex align-items-center pb-4 mt-sm-n1 mb-0 mb-lg-1 mb-xl-3">
+                            <i class="fa-regular fa-bell me-2"></i>
+                            <h2 class="h4 mb-0">
+                                Notification Options
+                            </h2>
+                        </div>
+                        <div id="checkboxList">
+                            <div class="form-check form-switch d-flex pb-md-2 mb-4">
+                                {{ flags_form.receive_updates }}
+                                <label class="form-check-label ps-3 ps-sm-4" for="id_important_dates_reminder">
+                                        <span class="h6 d-block mb-2">
+                                        Receive updates from Ferdinand 
+                                        </span>
+                                    <span class="fs-sm text-muted">
+                                            Receive a email updates about attractions and events..
+                                        </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </form>
+
+                <!-- Delete Account-->
+                <section class="card border-0 py-1 p-md-2 p-xl-3 p-xxl-4 mb-4" id="delete">
+                    <div class="card-body p-2 p-sm-4">
+                        <!-- Card title and Icon -->
+                        <div class="d-flex align-items-center pb-4 mt-sm-n1 mb-0 mb-lg-1 mb-xl-3">
+                            <i class="fa-regular fa-trash-can me-2"></i>
+                            <h2 class="h4 mb-0">
+                                Delete Account
+                            </h2>
+                        </div>
+                        <p>WARNING: This action can't be undone.</p>
+                        <div class="col-12 d-flex justify-content-end pt-3">
+                                <button class="btn btn-sm btn-danger ms-auto" aria-current="page" data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal">Delete
+                                </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bootstrap Modal -->
+                <div class="modal" tabindex="-1" role="dialog" id="deleteModal">
+                    <div class="modal-dialog modal-dialog-centered" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h3>Confirm account deletion</h3>
+                                <button class="btn-close" type="button" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body tab-content">
+                                <p>
+                                    Please confirm the deletion of your account at ferdinandapp.com. Your account along with your itineraries and all information will be immediately deleted. This action can't be undone.
+                                </p>
+                                <a class="btn btn-danger mt-3 w-100" href="/accounts/delete">Confirm deletion</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

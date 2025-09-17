@@ -1,0 +1,37 @@
+{% load i18n %}
+{% load static %}
+
+<!-- Sidebar (offcanvas on sreens < 992px)-->
+<aside class="col-lg-3 pe-lg-4 pe-xl-5 mt-n3">
+    <div class="position-lg-sticky top-0">
+        <div class="d-none d-lg-block" style="padding-top: 105px;"></div>
+        <div class="offcanvas-lg offcanvas-start" id="sidebarAccount">
+            <h1 class="h2 mb-1">{% trans 'User profile' %}</h1><br>
+            <div class="offcanvas-body">
+                <div class="pb-2 pb-lg-0 mb-4 mb-lg-5">
+                    <p class="fs-sm text-muted mb-0">{{ request.user.username }}</p><br>
+                </div>
+                
+                <nav class="nav flex-column pb-2 pb-lg-4 mb-3">
+                    <h4 class="fs-xs fw-medium text-muted text-uppercase pb-1 mb-2">Settings</h4>
+
+                    <!-- Links to subsections-->
+                    <a class="nav-link fw-semibold py-2 px-0" href="#overview">
+                        <i class="fa-regular fa-user me-2"></i>
+                        {% trans "Basic Info" %}
+                    </a>
+
+                    <a class="nav-link fw-semibold py-2 px-0" href="#notifications">
+                        <i class="fa-regular fa-bell me-2"></i>
+                        {% trans "Notification Options" %}
+                    </a>
+
+                    <a class="nav-link fw-semibold py-2 px-0" href="#delete">
+                        <i class="fa-regular fa-trash-can me-2"></i>
+                        {% trans "Delete Account" %}
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</aside>

@@ -1,0 +1,37 @@
+{% extends "registration/registration_base.html" %}
+{% block content %}
+{% load static %}
+
+<div class="container d-flex flex-column min-vh-100">
+  <!-- Navbar -->
+  {% include "navbar.html" %}
+
+  <div class="d-flex flex-grow-1 justify-content-center align-items-center mb-5">
+    <div class="col-lg-4 col-md-6 ml-auto mr-auto">
+      <div class="card card-register border-0 bg-transparent">
+        <div class="card-body">
+          <h4 class="card-title text-center">Join the waitlist</h4>
+          <p class="text-center">Ferdinand is currently in private beta. Join our waitlist to be notified when we open.</p>
+          <p class="text-center">Already have an account? <a href="/accounts/login/">Login</a></p>
+          <form action="https://formspree.io/f/xvgrzgyq" method="POST" class="form-signin">
+            <label for="email" class="form-label text-muted">Your email</label>
+            <div class="input-group">
+              <input type="email" name="email" id="email" class="form-control" placeholder="Email" required>
+            </div><br>
+          
+            <label for="message" class="form-label text-muted">Your message (optional)</label>
+            <div class="input-group">
+              <textarea name="message" id="message" class="form-control" placeholder="Tell us why you're interested"></textarea>
+            </div><br>
+            
+            <div class="d-flex justify-content-center">
+              <button class="btn btn-primary btn-round" type="submit">Send</button>
+            </div>
+          </form>
+        </div>
+      </div> 
+    </div>
+  </div>
+</div>
+
+{% endblock %}

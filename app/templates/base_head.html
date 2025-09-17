@@ -1,0 +1,77 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <title>
+            Ferdinand
+        </title>
+
+        <link rel="icon" type="image/png" href="{% static 'img/logo.png' %}">
+       
+        <!-- Fonts and icons -->
+        <link href="{% static 'css/fonts.css' %}" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        
+        <!-- Core JS -->
+        <script src="{% static 'js/jquery-3.3.1.js' %}"></script>
+
+        <!-- Bootstrap JS bundle -->
+        <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+        <!-- Chart JS -->
+        <script src="{% static 'js/chart.umd.min.js' %}"></script>
+
+        <!-- Datatables -->
+        <link href="{% static 'css/datatables.min.css' %}" rel="stylesheet">
+        <script src="{% static 'js/datatables.min.js' %}"></script>
+
+        <!-- Typeahead -->
+        <script src="{% static 'js/typeahead.bundle.min.js' %}"></script>
+
+        <!-- CSS -->
+        <link rel="stylesheet" media="screen" href="{% static 'css/theme_01.css' %}">
+        <link rel="stylesheet" media="screen" href="{% static 'css/custom_around_1.39.css' %}">
+        <link href={% static "css/app.css" %} rel="stylesheet">
+
+        <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.perfect-scrollbar/1.5.5/perfect-scrollbar.common.js" integrity="sha512-bpuEsYMi7DDpnWyEHQC1jc6EL/9bred2J+VclWZ044GLFhjuARuvE2ACTB3jfB/LgRedi/IVjnxKru3Rs66ehw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script> -->
+    
+
+        <!-- Posthog -->
+        <script>
+            !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+            posthog.init('phc_OqhAMdGWhkV5lrFwpLop5IeVXJJJqYeplnuHKgyI3JS', {
+                api_host:'https://eu.i.posthog.com',
+                persistence: 'localStorage'
+            })
+        </script>
+
+        <!-- Google Tag Manager -->
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-TP648VQQ');</script>
+        <!-- End Google Tag Manager -->
+    </head>
+    </head>
+
+    <body class="bg-secondary">
+        <!-- Google Tag Manager (noscript) -->
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TP648VQQ"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        <!-- End Google Tag Manager (noscript) -->
+        {% block base %}
+        {% endblock %}
+    </body>
+
+    <script>
+        {% if request.user.is_authenticated %}
+            posthog.identify('{{ request.user.id }}', {
+                user_id: '{{ request.user.id }}'
+            });
+        {% endif %}
+    </script>
+</html>

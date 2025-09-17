@@ -1,0 +1,81 @@
+{% load static %}
+
+<header>
+  <!-- Top navbar that's always visible -->
+  <nav class="navbar navbar-expand-lg {% if request.path == '/' %}fixed-top{% endif %} bg-secondary">
+    <div class="container" style="max-width: 80%;">
+      <a href="/" class="navbar-brand">
+        <span class="text-primary flex-shrink-0 me-2">
+          <img src="{% static 'img/logo.png' %}" alt="Logo" style="height: 30px; margin-top: -3px;">
+        </span>
+        Ferdinand
+      </a>
+
+      {% if user.is_authenticated %}
+      <!-- Desktop navigation -->
+      <button type="button" class="navbar-toggler d-lg-none" style="visibility: hidden;">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <nav class="collapse navbar-collapse d-none d-lg-block" id="navbarCollapse1">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item {% if '/new_itinerary' in request.path %}active{% endif %}">
+            <a href="#" class="nav-link" style="margin-top: 4px;">New Itinerary</a>
+          </li>
+          <li class="nav-item {% if '/itineraries' in request.path %}active{% endif %}">
+            <a href="#" class="nav-link" style="margin-top: 4px;">Your Itineraries</a>
+          </li>
+        </ul>
+        <a href="/profile/overview/" style="margin-top: 4px;" class="btn btn-outline-primary btn-sm fs-sm ms-3 mb-4 mb-lg-0 {% if '/profile' in request.path %}active{% endif %}">
+          <i class="fa-solid fa-user me-2 ms-n1"></i>
+          Profile
+        </a>
+        <a href="/logout" style="margin-top: 4px;" class="btn btn-outline-primary btn-sm fs-sm ms-3 mb-4 mb-lg-0"">
+          <i class="fa-solid fa-power-off me-2 ms-n1"></i>
+          Log out
+        </a>
+      </nav>
+
+      <!-- Mobile bottom navigation -->
+      <nav class="d-lg-none fixed-bottom bg-secondary py-2" style="box-shadow: 0 -2px 10px rgba(0,0,0,0.1);">
+        <div class="container-fluid">
+          <div class="d-flex justify-content-around align-items-center">
+            <div class="text-center">
+              <a href="#" class="text-decoration-none {% if '/profile' in request.path %}text-primary{% else %}text-body{% endif %}">
+                <i class="fa-regular fa-square-plus d-block mb-1"></i>
+                <small>New</small>
+              </a>
+            </div>
+
+            <div class="text-center">
+              <a href="/profile/overview/" class="text-decoration-none {% if '/profile' in request.path %}text-primary{% else %}text-body{% endif %}">
+                <i class="fa-regular fa-map d-block mb-1"></i>
+                <small>Itineraries</small>
+              </a>
+            </div>
+
+            <div class="text-center">
+              <a href="/profile/overview/" class="text-decoration-none {% if '/profile' in request.path %}text-primary{% else %}text-body{% endif %}">
+                <i class="fa-solid fa-user d-block mb-1"></i>
+                <small>Profile</small>
+              </a>
+            </div>
+            <div class="text-center">
+              <a href="/logout" class="text-decoration-none text-body">
+                <i class="fa-solid fa-power-off d-block mb-1"></i>
+                <small>Log out</small>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+      {% else %}
+      {% if '/accounts/register/' not in request.path and '/accounts/login/' not in request.path %}
+      <a class="btn btn-primary btn-sm" href="/accounts/login/">
+        <i class="fa-solid fa-right-to-bracket me-2"></i>
+        Log in
+      </a>
+      {% endif %}
+      {% endif %}
+    </div>
+  </nav>
+</header> 
